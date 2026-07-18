@@ -16,38 +16,15 @@ A `/pa` skill for Claude Code that gives you a persistent personal assistant acr
 
 ## Setup
 
-Tell Claude Code:
+Run the setup script once, from this directory:
 
-> "Set up the PA skill for me. The README is at `~/ClaudeStuff/assistant/README.md` — follow the setup instructions there."
-
-Or do it manually:
-
-**1. Create the data directory:**
 ```bash
-mkdir -p ~/ClaudeStuff/assistant/notes
-mkdir -p ~/ClaudeStuff/assistant/archive/notes
+./setup.sh
 ```
 
-**2. Initialize data files:**
-```bash
-echo '{"next_id":1,"items":[]}' > ~/ClaudeStuff/assistant/todo.json
-echo '# Memory\n' > ~/ClaudeStuff/assistant/memory.md
-echo '# Long-term Memory\n' > ~/ClaudeStuff/assistant/long-term.md
-echo '# Notes Index\n' > ~/ClaudeStuff/assistant/notes/_index.md
-echo '# Archive - Notes Index\n' > ~/ClaudeStuff/assistant/archive/notes/_index.md
-```
+This creates `~/ClaudeStuff/assistant/` (data dir, `notes/`, `archive/notes/`), initializes empty `todo.json`, `memory.md`, `long-term.md`, and the note indexes if they don't already exist, copies `todo.sh`/`pa.sh` there, and installs `skill.md` to `~/.claude/skills/pa/`.
 
-**3. Copy the scripts** (`todo.sh` and `pa.sh`) to `~/ClaudeStuff/assistant/` and make them executable:
-```bash
-chmod +x ~/ClaudeStuff/assistant/todo.sh
-chmod +x ~/ClaudeStuff/assistant/pa.sh
-```
-
-**4. Install the skill:**
-```bash
-mkdir -p ~/.claude/skills/pa
-# copy skill.md to ~/.claude/skills/pa/skill.md
-```
+It's safe to re-run — existing files are never overwritten.
 
 ## File structure
 
